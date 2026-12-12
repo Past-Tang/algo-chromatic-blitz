@@ -56,7 +56,7 @@ def solve_graph(n, adj):
         if (t := mm & b1): mm = t; ms |= 2
         if (t := mm & b0): mm = t; ms |= 1
         vb = mm & -mm; u ^= vb
-        if not u: return 1
+        if not u: return ms < k
         inc = adj[vb.bit_length() - 1] & u
         if not inc:
           if ms >= k: return 0
